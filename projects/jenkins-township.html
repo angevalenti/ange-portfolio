@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Township Connect</title>
+  <meta name="description" content="Township Connect · Jenkins Township — A community-made, phone-friendly app to replace paper trash and recycling schedules.">
+  <meta property="og:title" content="Township Connect">
+  <meta property="og:description" content="Township Connect · Jenkins Township — A community-made, phone-friendly app to replace paper trash and recycling schedules.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://angevalenti.github.io/ange-portfolio/projects/jenkins-township.html">
+  <meta property="og:image" content="https://angevalenti.github.io/ange-portfolio/assets/images/web-app-for-township-garbage-collection.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Township Connect">
+  <meta name="twitter:image" content="https://angevalenti.github.io/ange-portfolio/assets/images/web-app-for-township-garbage-collection.png">
+  <meta name="twitter:description" content="Township Connect · Jenkins Township — A community-made, phone-friendly app to replace paper trash and recycling schedules.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='serif'>A</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <style>
+
+    /* ─── ACCENT TOKEN ─── */
+    :root {
+      --pt-accent: #2D6A5E;
+      --pt-accent-dark: #1F4A42;
+      --pt-gold: #d1ac00;
+      --pt-blush: #FBE9E1;
+      --pt-dark: #0c1618;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; min-height: 100%; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FFFFFF;
+      color: #0c1618;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { text-decoration: none; color: inherit; }
+    main { flex: 1; }
+
+    /* ─── NAV ─── */
+    .cs-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem;
+      background: #F8F7F2;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease;
+    }
+    .cs-nav.scrolled { border-color: #E8E4DE; }
+
+    .cs-nav-back {
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #333333;
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: color 0.3s ease;
+    }
+    .cs-nav-back:hover { color: var(--pt-accent); }
+    .cs-nav-back-arrow {
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+    .cs-nav-back:hover .cs-nav-back-arrow { transform: translateX(-3px); }
+
+    .cs-nav-logo {
+      font-family: 'Fraunces', serif;
+      font-weight: 300; font-style: normal;
+      font-size: 1rem; color: #0c1618;
+    }
+    .cs-nav-logo em { font-style: italic; }
+
+    /* ─── HERO ─── */
+    .cs-hero {
+      padding: 80px 3rem 4rem;
+      display: flex; align-items: flex-start;
+      background: #FFFFFF;
+    }
+    .cs-hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .cs-hero-left { display: flex; flex-direction: column; gap: 0; }
+
+    .cs-hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--pt-accent);
+      margin-bottom: 1.25rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .cs-hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 2px;
+      background: var(--pt-accent);
+      flex-shrink: 0;
+    }
+
+    .cs-hero-heading {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: #0c1618;
+      margin: 0 0 1.5rem;
+    }
+    .cs-hero-heading em { font-style: italic; }
+
+    .cs-hero-sub {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #333333;
+      margin: 0;
+      max-width: 480px;
+    }
+
+    /* Hero links: app button (same as template's .cs-launch-btn) + text link */
+    .cs-hero-links {
+      display: flex; align-items: center; flex-wrap: wrap;
+      gap: 0.75rem 1.75rem;
+      margin-top: 2rem;
+    }
+    .cs-launch-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 16px 40px;
+      background: #FBE9E1;
+      color: #5A3A2A;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.06em;
+      border-radius: 8px;
+      border: none; cursor: pointer;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .cs-launch-btn:hover {
+      background: #F5D8CC;
+      color: #3A2A1A;
+      transform: translateY(-2px);
+    }
+    .cs-text-link {
+      font-size: 0.85rem; font-weight: 500;
+      color: var(--pt-accent);
+      text-decoration: underline; text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+    .cs-text-link:hover { color: var(--pt-accent-dark); }
+
+    .cs-section-body + .cs-section-body { margin-top: 1.1rem; }
+
+    .cs-hero-right { display: flex; align-items: center; justify-content: center; }
+    .cs-hero-img-frame { position: relative; width: 100%; }
+    .cs-hero-img-wrap {
+      position: relative; z-index: 1;
+      width: 100%; aspect-ratio: 4 / 3;
+      background: #FFFFFF;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      border: 1px solid #E8E4DE;
+    }
+    .cs-hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+
+    /* ─── AT A GLANCE ─── */
+    .cs-glance {
+      background: #FBE9E1;
+      padding: 28px 3rem;
+      overflow: visible;
+    }
+    .cs-glance-inner {
+      max-width: 1000px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cs-glance-item {
+      flex: 1;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center;
+      padding: 0 2rem;
+    }
+    .cs-glance-item + .cs-glance-item {
+      border-left: 1px solid #E8CFC5;
+    }
+    .cs-glance-label {
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: #D49D00;
+      margin-bottom: 0.35rem;
+    }
+    .cs-glance-value {
+      font-size: 0.9rem; font-weight: 500;
+      color: #5A3A2A;
+    }
+
+    /* ─── STORY SECTIONS ─── */
+    .cs-story { background: #FFFFFF; padding: 0 3rem; }
+
+    .cs-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 0;
+    }
+
+    .cs-section-rule {
+      width: 40px; height: 3px;
+      background: var(--pt-gold);
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .cs-section-eyebrow {
+      font-size: 15px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--pt-accent);
+      margin-bottom: 0.85rem;
+      display: block;
+    }
+
+    .cs-section-heading {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+      font-weight: 300; font-style: italic;
+      line-height: 1.2;
+      color: #0c1618;
+      margin: 0 0 1.25rem;
+    }
+
+    .cs-section-body {
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      color: #333333;
+    }
+
+    /* ─── THE PROBLEM (blush band) ─── */
+    .cs-challenge { background: #FBE9E1; padding: 0 3rem; }
+
+    .cs-challenge-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 0;
+    }
+
+    /* ─── GALLERY: phone-shaped screenshot slots ─── */
+    .jt-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin: 3rem 0 0;
+      padding: 0; list-style: none;
+    }
+    .jt-slot { margin: 0; text-align: center; }
+    .jt-phone {
+      position: relative;
+      aspect-ratio: 9 / 19;
+      border-radius: 28px;
+      border: 1px solid #E0DDD5;
+      background: #F2F1EE;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* Placeholder label sits behind the image; visible only when the image is missing */
+    .jt-phone-placeholder {
+      font-size: 0.72rem; color: #9A9A92;
+      letter-spacing: 0.04em;
+      padding: 0 1rem;
+    }
+    .jt-phone img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top;
+      background: #FFFFFF;
+    }
+    .jt-slot-label {
+      margin-top: 0.6rem;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: #888888;
+    }
+
+    /* ─── FLYER ─── */
+    .jt-flyer { margin: 2.5rem 0 0; max-width: 420px; }
+    .jt-flyer a { display: block; border-radius: 16px; transition: transform 0.3s ease; }
+    .jt-flyer a:hover { transform: translateY(-2px); }
+    .jt-flyer img {
+      display: block; width: 100%; height: auto;
+      border-radius: 16px;
+      border: 1px solid #E0DDD5;
+      box-shadow: 0 12px 40px rgba(12,22,24,0.08);
+    }
+    .jt-flyer figcaption {
+      margin-top: 0.85rem;
+      font-size: 0.78rem; font-style: italic;
+      color: #888888;
+      text-align: center;
+    }
+
+    /* ─── BOTTOM LINKS ─── */
+    .cs-bottom-links {
+      max-width: 900px; margin: 0 auto;
+      padding: 0 0 80px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem; flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+    .cs-bottom-links a { color: var(--pt-accent); transition: color 0.2s; }
+    .cs-bottom-links a:hover { color: var(--pt-accent-dark); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #121A1A;
+      padding: 1.5rem clamp(1.5rem, 5vw, 2.5rem);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-left {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+    }
+    .footer-left em { font-style: italic; }
+    .footer-right {
+      display: flex; flex-direction: column;
+      align-items: flex-end; gap: 0.15rem;
+    }
+    .footer-next-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.35);
+    }
+    .footer-next-project {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #fff;
+      transition: color 0.2s;
+    }
+    .footer-next-project:hover { color: rgba(255,255,255,0.7); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .cs-nav { padding: 0 1.5rem; }
+      .cs-hero { padding: 80px 1.5rem 4.5rem; }
+      .cs-hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .cs-hero-right { order: -1; }
+      .cs-hero-img-wrap { max-height: 260px; }
+      .cs-glance { padding: 20px 1.5rem; }
+      .cs-glance-inner { flex-direction: column; }
+      .cs-glance-item { padding: 0.85rem 1rem; width: 100%; }
+      .cs-glance-item + .cs-glance-item { border-left: none; border-top: 1px solid #E8CFC5; }
+      .cs-story { padding: 0 1.5rem; }
+      .cs-section { padding: 50px 0; }
+      .cs-challenge { padding: 0 1.5rem; }
+      .cs-challenge-inner { padding: 50px 0; }
+      .cs-bottom-links { padding-bottom: 50px; }
+      .jt-gallery { grid-template-columns: repeat(2, 1fr); gap: 1.25rem 1rem; }
+      footer { padding: 1.25rem 1.5rem; }
+      .footer-right { align-items: flex-start; }
+    }
+
+    @media (max-width: 600px) {
+      .cs-hero-heading { font-size: 2rem; }
+      .cs-section-heading { font-size: 1.75rem; }
+      .jt-phone { border-radius: 22px; }
+      .cs-launch-btn { width: 100%; justify-content: center; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="cs-nav" id="cs-nav">
+    <a class="cs-nav-back" href="../studio.html">
+      <span class="cs-nav-back-arrow">←</span> Back to Ange Valenti
+    </a>
+    <a class="cs-nav-logo" href="../studio.html">Angela <em>Valenti</em></a>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="cs-hero">
+      <div class="cs-hero-inner">
+
+        <!-- Left -->
+        <div class="cs-hero-left">
+          <div class="cs-hero-eyebrow">Web App · Community Tool</div>
+          <h1 class="cs-hero-heading">Township<br><em>Connect</em></h1>
+          <p class="cs-hero-sub">A phone-friendly app so Jenkins Township neighbors never miss trash day.</p>
+          <div class="cs-hero-links">
+            <a class="cs-launch-btn" href="https://angevalenti.github.io/township-connect/" target="_blank" rel="noopener">Open the app →</a>
+            <a class="cs-text-link" href="https://github.com/angevalenti/township-connect" target="_blank" rel="noopener">See the code on GitHub</a>
+          </div>
+        </div>
+
+        <!-- Right -->
+        <div class="cs-hero-right">
+          <div class="cs-hero-img-frame">
+            <div class="cs-hero-img-wrap">
+              <img src="../assets/images/web-app-for-township-garbage-collection.png" alt="Township Connect web app for Jenkins Township trash and recycling pickup" style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STAT BAR: TOP SCALLOP (white → blush) -->
+    <svg width="100%" height="16" viewBox="0 0 800 16" preserveAspectRatio="none" style="display:block;" aria-hidden="true">
+      <rect width="800" height="16" fill="#FBE9E1"/>
+      <rect width="800" height="8" fill="#FFFFFF"/>
+      <defs>
+        <pattern id="jt-stat-scallop-top" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="8" cy="8" r="8" fill="#FBE9E1"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="16" fill="url(#jt-stat-scallop-top)"/>
+    </svg>
+
+    <!-- AT A GLANCE -->
+    <div class="cs-glance">
+      <div class="cs-glance-inner">
+        <div class="cs-glance-item">
+          <div class="cs-glance-label">Type</div>
+          <div class="cs-glance-value">Web app that installs on phones</div>
+        </div>
+        <div class="cs-glance-item">
+          <div class="cs-glance-label">Built From</div>
+          <div class="cs-glance-value">The township's official documents</div>
+        </div>
+        <div class="cs-glance-item">
+          <div class="cs-glance-label">Status</div>
+          <div class="cs-glance-value">Online, shared with neighbors</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORY: THE PROBLEM -->
+    <div class="cs-story" style="background:#F5F0EB;">
+      <div class="cs-section">
+        <div class="cs-section-rule"></div>
+        <span class="cs-section-eyebrow">The Problem</span>
+        <h2 class="cs-section-heading">A schedule that lives <em>on the fridge.</em></h2>
+        <p class="cs-section-body">Every year the township mails a paper calendar, and every year it gets lost. Without it, residents have to remember which of four pickup days their street is on, whether this week is metal and plastic or cardboard and paper, and when a holiday moves pickup to the next day. Our neighborhood group kept asking the same questions.</p>
+      </div>
+    </div>
+
+    <!-- BUILT: TOP SCALLOP (cream → white) -->
+    <svg width="100%" height="20" viewBox="0 0 800 20" preserveAspectRatio="none" style="display:block;" aria-hidden="true">
+      <rect width="800" height="20" fill="#FFFFFF"/>
+      <rect width="800" height="10" fill="#F5F0EB"/>
+      <defs>
+        <pattern id="jt-scallop-top" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="10" cy="10" r="10" fill="#FFFFFF"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="20" fill="url(#jt-scallop-top)"/>
+    </svg>
+
+    <!-- STORY: WHAT I BUILT + GALLERY -->
+    <div class="cs-story">
+      <div class="cs-section">
+        <div class="cs-section-rule"></div>
+        <span class="cs-section-eyebrow">What I Built</span>
+        <h2 class="cs-section-heading">Your pickup day, <em>found for you.</em></h2>
+        <p class="cs-section-body">Residents type their street and the app finds their pickup day. The home screen shows the next pickup in large type, what goes out that week, and a "put your carts out tonight" note the day before. If a holiday moves their day, the app shows the new date ahead of time. A color-coded calendar matches the township's paper one, and a guide explains what goes where. It works offline and installs to the home screen like an app, with no account.</p>
+
+        <!-- GALLERY: drop township-*.png files into assets/images/township/ and they appear automatically -->
+        <ul class="jt-gallery">
+          <li class="jt-slot">
+            <div class="jt-phone">
+              <span class="jt-phone-placeholder">Street lookup</span>
+              <img src="../assets/images/township/township-lookup.png" alt="Address lookup screen where a resident types their street address to find their trash pickup day" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="jt-slot-label">Street lookup</div>
+          </li>
+          <li class="jt-slot">
+            <div class="jt-phone">
+              <span class="jt-phone-placeholder">Home</span>
+              <img src="../assets/images/township/township-dashboard.png" alt="Personal dashboard showing the next trash and recycling pickup for the resident's address" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="jt-slot-label">Home</div>
+          </li>
+          <li class="jt-slot">
+            <div class="jt-phone">
+              <span class="jt-phone-placeholder">Calendar</span>
+              <img src="../assets/images/township/township-calendar.png" alt="Collection calendar marking trash and recycling pickup days for the month" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="jt-slot-label">Calendar</div>
+          </li>
+          <li class="jt-slot">
+            <div class="jt-phone">
+              <span class="jt-phone-placeholder">Guide</span>
+              <img src="../assets/images/township/township-guide.png" alt="Recycling guide showing which items go in recycling and which go in the trash" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="jt-slot-label">Guide</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ACCESSIBILITY: TOP SCALLOP (white → cream) -->
+    <svg width="100%" height="20" viewBox="0 0 800 20" preserveAspectRatio="none" style="display:block;" aria-hidden="true">
+      <rect width="800" height="20" fill="#F5F0EB"/>
+      <rect width="800" height="10" fill="#FFFFFF"/>
+      <defs>
+        <pattern id="jt-a11y-scallop-top" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="10" cy="10" r="10" fill="#F5F0EB"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="20" fill="url(#jt-a11y-scallop-top)"/>
+    </svg>
+
+    <!-- STORY: DESIGNED FOR EVERY NEIGHBOR -->
+    <div class="cs-story" style="background:#F5F0EB;">
+      <div class="cs-section">
+        <div class="cs-section-rule"></div>
+        <span class="cs-section-eyebrow">Accessibility</span>
+        <h2 class="cs-section-heading">Designed for <em>every neighbor.</em></h2>
+        <p class="cs-section-body">Many of the residents who rely on the paper calendar are older, so I designed for them first. Body text is set in Atkinson Hyperlegible, a typeface the Braille Institute created for low-vision readers, at a larger size than most websites use. Buttons are big enough for less steady hands, and the four-tab menu stays in the same place on every screen.</p>
+        <p class="cs-section-body">Color never carries meaning alone. The green and yellow recycling weeks match the township's own paper calendar, so they feel familiar, and every color comes with its label so color-blind residents aren't left guessing. There's no account to create: residents pick their street once, and the app remembers. The words are plain, too. It says "Put your carts out tonight," not "Collection scheduled."</p>
+      </div>
+    </div>
+
+    <!-- SOURCE: TOP SCALLOP (cream → blush) -->
+    <svg width="100%" height="20" viewBox="0 0 800 20" preserveAspectRatio="none" style="display:block;" aria-hidden="true">
+      <rect width="800" height="20" fill="#FBE9E1"/>
+      <rect width="800" height="10" fill="#F5F0EB"/>
+      <defs>
+        <pattern id="jt-source-scallop-top" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="10" cy="10" r="10" fill="#FBE9E1"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="20" fill="url(#jt-source-scallop-top)"/>
+    </svg>
+
+    <!-- BUILT FROM THE SOURCE -->
+    <div class="cs-challenge">
+      <div class="cs-challenge-inner">
+        <div class="cs-section-rule"></div>
+        <span class="cs-section-eyebrow">Built From the Source</span>
+        <h2 class="cs-section-heading">Straight from <em>official documents.</em></h2>
+        <p class="cs-section-body">Every pickup date, holiday and rule comes from the township's 2026 Refuse &amp; Recycling Calendar and its zone sheet, which assigns each of the township's 106 streets to a pickup day. When the new calendar arrives each year, a few lines of data bring the app up to date.</p>
+      </div>
+    </div>
+
+    <!-- SOURCE: BOTTOM SCALLOP (blush → white) -->
+    <svg width="100%" height="20" viewBox="0 0 800 20" preserveAspectRatio="none" style="display:block;" aria-hidden="true">
+      <rect width="800" height="20" fill="#FFFFFF"/>
+      <rect width="800" height="10" fill="#FBE9E1"/>
+      <defs>
+        <pattern id="jt-source-scallop-bot" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="10" cy="10" r="10" fill="#FFFFFF"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="20" fill="url(#jt-source-scallop-bot)"/>
+    </svg>
+
+    <!-- STORY: WHERE IT STANDS -->
+    <div class="cs-story">
+      <div class="cs-section">
+        <div class="cs-section-rule"></div>
+        <span class="cs-section-eyebrow">Where It Stands</span>
+        <h2 class="cs-section-heading">Online and in <em>neighbors' hands.</em></h2>
+        <p class="cs-section-body">Township Connect is online and shared with neighbors through our community group, with a flyer and QR code so anyone can add it to their phone in under a minute. It's a community-made app, not an official township service.</p>
+        <figure class="jt-flyer">
+          <a href="../assets/images/township/township-flyer.png" target="_blank" rel="noopener">
+            <img src="../assets/images/township/township-flyer.png" width="1275" height="1650" loading="lazy" alt="Flyer reading 'Never miss trash day again' with a QR code and three steps to add the app to a phone">
+          </a>
+          <figcaption>The flyer shared with neighbors through our community Slack group.</figcaption>
+        </figure>
+      </div>
+      <div class="cs-bottom-links">
+        <a href="new-columbus-pizza.html">← Previous project</a>
+        <a href="../studio.html">Back to Ange Valenti →</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">© 2026 Angela <em>Valenti</em></div>
+    <div class="footer-right">
+      <span class="footer-next-label">← Previous project</span>
+      <a class="footer-next-project" href="new-columbus-pizza.html">New Columbus Pizza Co.</a>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('cs-nav').classList.toggle('scrolled', window.scrollY > 10);
+    });
+  </script>
+
+</body>
+</html>

@@ -25,9 +25,9 @@
   <nav id="nav">
     <div class="nav-logo">Angela <em>Valenti</em></div>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#" class="active" onclick="showPage('home',this);return false;">Home</a></li>
-      <li><a href="#" onclick="showPage('portfolio',this);return false;">Portfolio</a></li>
-      <li><a href="#" onclick="showPage('about',this);return false;">About</a></li>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#about">About</a></li>
     </ul>
     <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -61,8 +61,8 @@
 
           <!-- Buttons -->
           <div class="hero-ctas">
-            <button class="btn btn-primary" onclick="showPage('portfolio',null)">View Work →</button>
-            <button class="btn btn-ghost" onclick="showPage('about',null)">Get in Touch</button>
+            <a class="btn btn-primary" href="#portfolio">View Work →</a>
+            <a class="btn btn-ghost" href="#contact">Get in Touch</a>
           </div>
 
         </div>
@@ -164,6 +164,22 @@
             </div>
             <span class="p-row-tag" style="color:#C8956C; border-color:#C8956C;">E-Learning</span>
           </a>
+          <a href="projects/new-columbus-pizza.html" class="portfolio-row" data-cat="ai-tool">
+            <div class="p-row-circle" style="background:#A8432E;">07</div>
+            <div class="p-row-main">
+              <div class="p-row-title">New Columbus Pizza Co.</div>
+              <div class="p-row-desc">Turns voicemail orders into a written order board and a daily prep list for a family pizza shop in Carbon County, PA.</div>
+            </div>
+            <span class="p-row-tag" style="color:#A8432E; border-color:#A8432E;">AI Tool · In Testing</span>
+          </a>
+          <a href="projects/jenkins-township.html" class="portfolio-row" data-cat="web-app">
+            <div class="p-row-circle" style="background:#2D6A5E;">08</div>
+            <div class="p-row-main">
+              <div class="p-row-title">Township Connect · Jenkins Township</div>
+              <div class="p-row-desc">A phone-friendly app to replace my township's paper trash and recycling system.</div>
+            </div>
+            <span class="p-row-tag" style="color:#2D6A5E; border-color:#2D6A5E;">Web App · Community Tool</span>
+          </a>
         </div>
       </div>
     </div>
@@ -234,11 +250,11 @@
       </svg>
 
       <!-- Contact stat bar -->
-      <div class="about-contact-bar">
+      <div class="about-contact-bar" id="contact">
         <div class="about-contact-bar-inner">
           <div class="about-contact-cell">
             <div class="about-contact-cell-label">Email</div>
-            <a class="about-contact-cell-val" href="#" data-u="ange.valenti" data-d="gmail.com" onclick="this.href='mailto:'+this.dataset.u+'@'+this.dataset.d">ange.valenti&#64;gmail.com</a>
+            <a class="about-contact-cell-val" href="mailto:ange.valenti@gmail.com">ange.valenti@gmail.com</a>
           </div>
           <div class="about-contact-cell">
             <div class="about-contact-cell-label">LinkedIn</div>
@@ -261,10 +277,10 @@
 
   <footer>
     <div class="footer-links">
-      <a href="#" onclick="showPage('portfolio',null);return false;">Portfolio</a>
-      <a href="#" onclick="showPage('about',null);return false;">About</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#about">About</a>
     </div>
-    <p class="footer-copy">© 2025 <span class="footer-name">Angela <em>Valenti</em></span></p>
+    <p class="footer-copy">© 2026 <span class="footer-name">Angela <em>Valenti</em></span></p>
   </footer>
 
   <script>
@@ -274,23 +290,38 @@
     });
 
     // Page switching
-    function showPage(id, linkEl) {
+    function showPage(id) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.getElementById('page-' + id).classList.add('active');
-      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-      if (linkEl) linkEl.classList.add('active');
-      else {
-        document.querySelectorAll('.nav-links a').forEach(a => {
-          if (a.getAttribute('onclick') && a.getAttribute('onclick').includes("'" + id + "'")) a.classList.add('active');
-        });
-      }
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
       window.scrollTo(0, 0);
       document.getElementById('navLinks').classList.remove('open');
     }
 
-    // Deep-link: show portfolio section if URL contains #portfolio
-    if (location.hash === '#portfolio') showPage('portfolio', null);
+    // Hash routing: #home, #portfolio, #about, #contact (About page, scrolled to contact bar)
+    const PAGES = ['home', 'portfolio', 'about'];
+    function route() {
+      const hash = location.hash.slice(1);
+      if (hash === 'contact') {
+        showPage('about');
+        const bar = document.getElementById('contact');
+        const navH = document.getElementById('nav').offsetHeight;
+        window.scrollTo(0, bar.getBoundingClientRect().top + window.scrollY - navH);
+        return;
+      }
+      showPage(PAGES.includes(hash) ? hash : 'home');
+    }
+    window.addEventListener('hashchange', route);
 
+    // Clicking a link to the hash you're already on doesn't fire hashchange, so re-route manually
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (a && a.getAttribute('href') === location.hash) route();
+    });
+
+    route();
 
   </script>
 </body>

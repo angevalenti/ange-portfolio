@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Columbus Pizza Co. — Angela Valenti</title>
+  <meta name="description" content="New Columbus Pizza Co. — A voicemail-to-order tool for a family pizza shop in Nesquehoning, PA.">
+  <meta property="og:title" content="New Columbus Pizza Co. — Angela Valenti">
+  <meta property="og:description" content="New Columbus Pizza Co. — A voicemail-to-order tool for a family pizza shop in Nesquehoning, PA.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://angevalenti.github.io/ange-portfolio/projects/new-columbus-pizza.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="New Columbus Pizza Co. — Angela Valenti">
+  <meta name="twitter:description" content="New Columbus Pizza Co. — A voicemail-to-order tool for a family pizza shop in Nesquehoning, PA.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='serif'>A</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <style>
+
+    /* ─── ACCENT TOKEN ─── */
+    :root {
+      --pt-accent: #A8432E;
+      --pt-accent-dark: #7A2F20;
+      --pt-gold: #d1ac00;
+      --pt-blush: #FBE9E1;
+      --pt-dark: #0c1618;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; min-height: 100%; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FFFFFF;
+      color: #0c1618;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { text-decoration: none; color: inherit; }
+    main { flex: 1; }
+
+    /* ─── NAV ─── */
+    .cs-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem;
+      background: #F8F7F2;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s ease;
+    }
+    .cs-nav.scrolled { border-color: #E8E4DE; }
+
+    .cs-nav-back {
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #333333;
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: color 0.3s ease;
+    }
+    .cs-nav-back:hover { color: var(--pt-accent); }
+    .cs-nav-back-arrow {
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+    .cs-nav-back:hover .cs-nav-back-arrow { transform: translateX(-3px); }
+
+    .cs-nav-logo {
+      font-family: 'Fraunces', serif;
+      font-weight: 300; font-style: normal;
+      font-size: 1rem; color: #0c1618;
+    }
+    .cs-nav-logo em { font-style: italic; }
+
+    /* ─── HERO (text only, no image) ─── */
+    .cs-hero {
+      padding: 80px 3rem 4rem;
+      display: flex; align-items: flex-start;
+      background: #FFFFFF;
+    }
+    .cs-hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .cs-hero-left { display: flex; flex-direction: column; gap: 0; }
+
+    .cs-hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--pt-accent);
+      margin-bottom: 1.25rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .cs-hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 2px;
+      background: var(--pt-accent);
+      flex-shrink: 0;
+    }
+
+    .cs-hero-heading {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2.4rem, 4.5vw, 3.4rem);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: #0c1618;
+      margin: 0 0 1.5rem;
+    }
+    .cs-hero-heading em { font-style: italic; }
+
+    .cs-hero-sub {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #333333;
+      margin: 0;
+      max-width: 480px;
+    }
+
+    /* ─── AT A GLANCE ─── */
+    .cs-glance {
+      background: #FBE9E1;
+      padding: 28px 3rem;
+      overflow: visible;
+    }
+    .cs-glance-inner {
+      max-width: 1000px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cs-glance-item {
+      flex: 1;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center;
+      padding: 0 2rem;
+    }
+    .cs-glance-item + .cs-glance-item {
+      border-left: 1px solid #E8CFC5;
+    }
+    .cs-glance-label {
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: #D49D00;
+      margin-bottom: 0.35rem;
+    }
+    .cs-glance-value {
+      font-size: 0.9rem; font-weight: 500;
+      color: #5A3A2A;
+    }
+
+    /* ─── STORY SECTIONS ─── */
+    .cs-story { background: #FFFFFF; padding: 0 3rem; }
+
+    .cs-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 0;
+    }
+
+    .cs-section-rule {
+      width: 40px; height: 3px;
+      background: var(--pt-gold);
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .cs-section-eyebrow {
+      font-size: 15px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--pt-accent);
+      margin-bottom: 0.85rem;
+      display: block;
+    }
+
+    .cs-section-heading {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+      font-weight: 300; font-style: italic;
+      line-height: 1.2;
+      color: #0c1618;
+      margin: 0 0 1.25rem;
+    }
+
+    .cs-section-body {
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      color: #333333;
+    }
+
+    /* ─── THE PROBLEM (blush band) ─── */
+    .cs-challenge { background: #FBE9E1; padding: 0 3rem; }
+
+    .cs-challenge-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 0;
+    }
+
+    /* ─── MOCKUP: order board + prep list ─── */
+    .ncp-mockup { margin: 3rem 0 0; }
+    .ncp-window {
+      border: 1px solid #E0DDD5;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #F8F7F2;
+      box-shadow: 0 12px 40px rgba(12,22,24,0.06);
+    }
+    .ncp-window-bar {
+      display: flex; align-items: center; gap: 6px;
+      padding: 10px 14px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #E0DDD5;
+    }
+    .ncp-dot { width: 10px; height: 10px; border-radius: 50%; background: #E0DDD5; }
+    .ncp-dot:nth-child(1) { background: var(--pt-accent); }
+    .ncp-dot:nth-child(2) { background: #D49D00; }
+    .ncp-window-body {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 1.25rem;
+      padding: 1.25rem;
+    }
+    .ncp-panel-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem; font-weight: 400; font-style: italic;
+      color: #0c1618;
+      margin: 0 0 0.85rem;
+    }
+    .ncp-cards { display: flex; flex-direction: column; gap: 0.6rem; }
+    .ncp-card {
+      background: #FFFFFF;
+      border: 1px solid #E8E4DE;
+      border-left: 3px solid var(--pt-accent);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+    }
+    .ncp-card--flag { border-left-color: #D49D00; }
+    .ncp-card-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.75rem; flex-wrap: wrap;
+    }
+    .ncp-time {
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--pt-accent);
+      letter-spacing: 0.02em;
+    }
+    .ncp-pill {
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(45,106,94,0.1);
+      color: #2D6A5E;
+      white-space: nowrap;
+    }
+    .ncp-pill--flag {
+      background: #FDF3D9;
+      color: #7A5A00;
+      border: 1px solid #E8C766;
+      white-space: normal;
+    }
+    .ncp-customer {
+      font-size: 0.72rem; color: #888888;
+      margin-top: 0.3rem;
+    }
+    .ncp-items {
+      font-size: 0.88rem; color: #0c1618;
+      margin-top: 0.15rem;
+      line-height: 1.45;
+    }
+    .ncp-audio {
+      display: flex; align-items: center; gap: 0.45rem;
+      margin-top: 0.55rem;
+      font-size: 0.7rem; color: #5A5A52;
+    }
+    .ncp-play {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--pt-accent); color: #FFFFFF;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.55rem; padding-left: 2px;
+    }
+    .ncp-wave {
+      flex: 0 1 90px; height: 2px; border-radius: 2px;
+      background: #E0DDD5;
+    }
+
+    .ncp-prep {
+      background: #FFFFFF;
+      border: 1px solid #E8E4DE;
+      border-radius: 8px;
+      padding: 0.4rem 0.9rem;
+      list-style: none; margin: 0;
+    }
+    .ncp-prep li {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.6rem 0;
+      font-size: 0.88rem; color: #0c1618;
+    }
+    .ncp-prep li + li { border-top: 1px solid #F0EDE7; }
+    .ncp-count {
+      min-width: 26px; height: 26px; border-radius: 50%;
+      background: #FBE9E1; color: var(--pt-accent-dark);
+      font-family: 'Fraunces', serif; font-size: 0.85rem; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .ncp-caption {
+      margin-top: 0.85rem;
+      font-size: 0.78rem; font-style: italic;
+      color: #888888;
+      text-align: center;
+    }
+
+    /* ─── BOTTOM LINKS ─── */
+    .cs-bottom-links {
+      max-width: 900px; margin: 0 auto;
+      padding: 0 0 80px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 1rem; flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+    .cs-bottom-links a { color: var(--pt-accent); transition: color 0.2s; }
+    .cs-bottom-links a:hover { color: var(--pt-accent-dark); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #121A1A;
+      padding: 1.5rem clamp(1.5rem, 5vw, 2.5rem);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-left {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      font-family: 'Fraunces', serif;
+      font-weight: 400;
+    }
+    .footer-left em { font-style: italic; }
+    .footer-right {
+      display: flex; flex-direction: column;
+      align-items: flex-end; gap: 0.15rem;
+    }
+    .footer-next-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.35);
+    }
+    .footer-next-project {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #fff;
+      transition: color 0.2s;
+    }
+    .footer-next-project:hover { color: rgba(255,255,255,0.7); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .cs-nav { padding: 0 1.5rem; }
+      .cs-hero { padding: 80px 1.5rem 4.5rem; }
+      .cs-glance { padding: 20px 1.5rem; }
+      .cs-glance-inner { flex-direction: column; }
+      .cs-glance-item { padding: 0.85rem 1rem; width: 100%; }
+      .cs-glance-item + .cs-glance-item { border-left: none; border-top: 1px solid #E8CFC5; }
+      .cs-story { padding: 0 1.5rem; }
+      .cs-section { padding: 50px 0; }
+      .cs-challenge { padding: 0 1.5rem; }
+      .cs-challenge-inner { padding: 50px 0; }
+      .cs-bottom-links { padding-bottom: 50px; }
+      .ncp-window-body { grid-template-columns: 1fr; }
+      footer { padding: 1.25rem 1.5rem; }
+      .footer-right { align-items: flex-start; }
+    }
+
+    @media (max-width: 600px) {
+      .cs-hero-heading { font-size: 2rem; }
+      .cs-section-heading { font-size: 1.75rem; }
+      .ncp-window-body { padding: 0.9rem; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="cs-nav" id="cs-nav">
+    <a class="cs-nav-back" href="../studio.html">
+      <span class="cs-nav-back-arrow">←</span> Back to Ange Valenti
+    </a>
+    <a class="cs-nav-logo" href="../studio.html">Angela <em>Valenti</em></a>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="cs-hero">
+      <div class="cs-hero-inner">
+        <div class="cs-hero-left">
+          <div class="cs-hero-eyebrow">AI Tool · In Testing</div>
+          <h1 class="cs-hero-heading">New Columbus<br><em>Pizza Co.</em></h1>
+          <p class="cs-hero-sub">A voicemail-to-order tool for a family pizza shop.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAT BAR: TOP SCALLOP (white → blush) -->
+    <svg width="100%" height="16" viewBox="0 0 800 16" preserveAspectRatio="none" style="display:block;" aria-hidden="true">
+      <rect width="800" height="16" fill="#FBE9E1"/>
+      <rect width="800" height="8" fill="#FFFFFF"/>
+      <defs>
+        <pattern id="ncp-stat-scallop-top" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="8" cy="8" r="8" fill="#FBE9E1"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="16" fill="url(#ncp-stat-scallop-top)"/>
+    </svg>
+
+    <!-- AT A GLANCE -->
+    <div class="cs-glance">
+      <div class="cs-glance-inner">
+        <div class="cs-glance-item">
+          <div class="cs-glance-label">Client</div>
+          <div class="cs-glance-value">New Columbus Pizza Co., Nesquehoning, PA</div>
+        </div>
+        <div class="cs-glance-item">
+          <div class="cs-glance-label">Type</div>
+          <div class="cs-glance-value">AI tool</div>
+        </div>
+        <div class="cs-glance-item">
+          <div class="cs-glance-label">Status</div>
+          <div class="cs-glance-value">Testing in shadow mode, December 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORY: THE CLIENT -->
+    <div class="cs-story" style="background:#F5F0EB;">
+      <div class="cs-section">
+        <div class="cs-section-rule"></div>
+        <span class="cs-section-eyebrow">The Client</span>
+        <h2 class="cs-section-heading">A family business <em>since the 1950s.</em></h2>
+        <p class="cs-section-body">Tony Cerimele owns New Columbus Pizza Co. in Nesquehoning, PA, a family business since the 1950s. Tony is the 2024 World Champion Pizza Maker of the Year.</p>
+      </div>
+    </div>
+
+    <!-- PROBLEM: TOP SCALLOP (cream → blush) -->
+    <svg width="100%" height="20" viewBox="0 0 800 20" preserveAspectRatio="none" style="display:block;" aria-hidden="true">
+      <rect width="800" height="20" fill="#FBE9E1"/>
+      <rect width="800" height="10" fill="#F5F0EB"/>
+      <defs>
+        <pattern id="ncp-scallop-top" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="10" cy="10" r="10" fill="#FBE9E1"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="20" fill="url(#ncp-scallop-top)"/>
+    </svg>
+
+    <!-- THE PROBLEM -->
+    <div class="cs-challenge">
+      <div class="cs-challenge-inner">
+        <div class="cs-section-rule"></div>
+        <span class="cs-section-eyebrow">The Problem</span>
+        <h2 class="cs-section-heading">Orders on paper, <em>dough made ahead.</em></h2>
+        <p class="cs-section-body">Most orders come in by voicemail and get written down by hand. Customers order ahead so the shop knows how much dough to make. When an order isn't picked up, that pizza and that money are lost.</p>
+      </div>
+    </div>
+
+    <!-- PROBLEM: BOTTOM SCALLOP (blush → white) -->
+    <svg width="100%" height="20" viewBox="0 0 800 20" preserveAspectRatio="none" style="display:block;" aria-hidden="true">
+      <rect width="800" height="20" fill="#fff"/>
+      <rect width="800" height="10" fill="#FBE9E1"/>
+      <defs>
+        <pattern id="ncp-scallop-bot" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="10" cy="10" r="10" fill="#fff"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="20" fill="url(#ncp-scallop-bot)"/>
+    </svg>
+
+    <!-- STORY: WHAT I BUILT + MOCKUP -->
+    <div class="cs-story">
+      <div class="cs-section">
+        <div class="cs-section-rule"></div>
+        <span class="cs-section-eyebrow">What I Built</span>
+        <h2 class="cs-section-heading">From voicemail <em>to order board.</em></h2>
+        <p class="cs-section-body">A tool that turns each voicemail into a written order. Orders show up on a simple order board in the browser, with a play button to hear the original message and a flag when something is unclear. A daily prep view adds up what to make each day.</p>
+
+        <!-- MOCKUP (made-up sample data only) -->
+        <figure class="ncp-mockup">
+          <div class="ncp-window">
+            <div class="ncp-window-bar" aria-hidden="true">
+              <span class="ncp-dot"></span><span class="ncp-dot"></span><span class="ncp-dot"></span>
+            </div>
+            <div class="ncp-window-body">
+
+              <div class="ncp-panel">
+                <h3 class="ncp-panel-title">Order Board</h3>
+                <div class="ncp-cards">
+                  <div class="ncp-card">
+                    <div class="ncp-card-top"><span class="ncp-time">4:30 PM</span><span class="ncp-pill">Ready</span></div>
+                    <div class="ncp-customer">Sample Customer A</div>
+                    <div class="ncp-items">1 Large Cheese, 1 Large Pepperoni</div>
+                    <div class="ncp-audio"><span class="ncp-play" aria-hidden="true">▶</span><span class="ncp-wave" aria-hidden="true"></span>0:24</div>
+                  </div>
+                  <div class="ncp-card">
+                    <div class="ncp-card-top"><span class="ncp-time">5:00 PM</span><span class="ncp-pill">Ready</span></div>
+                    <div class="ncp-customer">Sample Customer B</div>
+                    <div class="ncp-items">2 Large Sicilian</div>
+                    <div class="ncp-audio"><span class="ncp-play" aria-hidden="true">▶</span><span class="ncp-wave" aria-hidden="true"></span>0:31</div>
+                  </div>
+                  <div class="ncp-card ncp-card--flag">
+                    <div class="ncp-card-top"><span class="ncp-time">5:15 PM</span><span class="ncp-pill ncp-pill--flag">Check: large or extra large?</span></div>
+                    <div class="ncp-customer">Sample Customer C</div>
+                    <div class="ncp-items">1 Large Tomato Pie</div>
+                    <div class="ncp-audio"><span class="ncp-play" aria-hidden="true">▶</span><span class="ncp-wave" aria-hidden="true"></span>0:18</div>
+                  </div>
+                  <div class="ncp-card">
+                    <div class="ncp-card-top"><span class="ncp-time">5:45 PM</span><span class="ncp-pill">Ready</span></div>
+                    <div class="ncp-customer">Sample Customer D</div>
+                    <div class="ncp-items">1 Large White, 1 Large Cheese</div>
+                    <div class="ncp-audio"><span class="ncp-play" aria-hidden="true">▶</span><span class="ncp-wave" aria-hidden="true"></span>0:27</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ncp-panel">
+                <h3 class="ncp-panel-title">Today's Prep</h3>
+                <ul class="ncp-prep">
+                  <li>Cheese <span class="ncp-count">2</span></li>
+                  <li>Pepperoni <span class="ncp-count">1</span></li>
+                  <li>Sicilian <span class="ncp-count">2</span></li>
+                  <li>Tomato Pie <span class="ncp-count">1</span></li>
+                  <li>White <span class="ncp-count">1</span></li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+          <figcaption class="ncp-caption">Illustration with made-up sample orders. Not real customer data.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- STORY: WHERE IT STANDS -->
+    <div class="cs-story" style="background:#F5F0EB;">
+      <div class="cs-section">
+        <div class="cs-section-rule"></div>
+        <span class="cs-section-eyebrow">Where It Stands</span>
+        <h2 class="cs-section-heading">Running quietly <em>in shadow mode.</em></h2>
+        <p class="cs-section-body">Starting in December 2026, the tool runs in "shadow mode": quietly alongside the paper system, so it can be checked against real orders before the shop relies on it.</p>
+      </div>
+    </div>
+
+    <!-- STORY: WHAT'S NEXT -->
+    <div class="cs-story">
+      <div class="cs-section">
+        <div class="cs-section-rule"></div>
+        <span class="cs-section-eyebrow">What's Next</span>
+        <h2 class="cs-section-heading">Cutting down on <em>missed pickups.</em></h2>
+        <p class="cs-section-body">A simple, customer-friendly way to cut down on orders that are never picked up.</p>
+      </div>
+      <div class="cs-bottom-links">
+        <a href="../studio.html">← Back to Ange Valenti</a>
+        <a href="jenkins-township.html">Next project →</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">© 2026 Angela <em>Valenti</em></div>
+    <div class="footer-right">
+      <span class="footer-next-label">Next project →</span>
+      <a class="footer-next-project" href="jenkins-township.html">Township Connect</a>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      document.getElementById('cs-nav').classList.toggle('scrolled', window.scrollY > 10);
+    });
+  </script>
+
+</body>
+</html>

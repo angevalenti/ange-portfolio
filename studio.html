@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ange Valenti — Simple AI tools for local businesses</title>
+  <meta name="description" content="Ange Valenti — teacher and designer in Northeastern Pennsylvania, using AI to build simple tools for local businesses.">
+  <meta name="author" content="Ange Valenti">
+  <meta property="og:title" content="Ange Valenti — Simple AI tools for local businesses">
+  <meta property="og:description" content="Ange Valenti — teacher and designer in Northeastern Pennsylvania, using AI to build simple tools for local businesses.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://angevalenti.github.io/ange-portfolio/studio.html">
+  <meta property="og:image" content="https://angevalenti.github.io/ange-portfolio/assets/images/headshot-2.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ange Valenti — Simple AI tools for local businesses">
+  <meta name="twitter:description" content="Ange Valenti — teacher and designer in Northeastern Pennsylvania, using AI to build simple tools for local businesses.">
+  <meta name="twitter:image" content="https://angevalenti.github.io/ange-portfolio/assets/images/headshot-2.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='serif'>A</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    /* Studio page: small additions on top of styles.css */
+
+    /* Keep anchored sections clear of the fixed nav */
+    #work, #about, #contact { scroll-margin-top: var(--nav-h); }
+
+    /* Small secondary nav link */
+    .nav-links a.nav-portfolio-link {
+      text-transform: none; letter-spacing: 0.02em;
+      font-size: 0.72rem; font-weight: 400;
+      color: var(--mid);
+      padding-left: 1.5rem;
+      border-left: 1px solid var(--rule);
+    }
+    .nav-links a.nav-portfolio-link:hover { color: var(--accent); }
+
+    /* Hero: same as index hero, sized for a sentence-length headline */
+    .studio-hero { padding-bottom: 4rem; }
+    .studio-hero .hero-inner { gap: 2rem; }
+    .studio-hero .hero-name {
+      font-size: clamp(2.4rem, 5.2vw, 4.25rem);
+      line-height: 1.08;
+      max-width: 880px;
+    }
+    .studio-hero-sub {
+      font-size: 1rem; line-height: 1.7;
+      color: var(--mid);
+      text-align: center;
+      max-width: 560px;
+      animation: fadeUp 0.7s 0.3s both;
+    }
+
+    /* Work: line under the list */
+    .studio-more {
+      margin-top: 2rem;
+      font-size: 0.85rem; color: var(--mid);
+    }
+    .studio-more a {
+      color: var(--accent);
+      text-decoration: underline; text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+    .studio-more a:hover { color: var(--accent-dark); }
+
+    /* Contact bar: 3 cells instead of 4 */
+    .studio-contact .about-contact-bar-inner { grid-template-columns: repeat(3, 1fr); }
+
+    @media (max-width: 900px) {
+      .nav-links a.nav-portfolio-link { padding-left: 0; border-left: none; }
+      .studio-hero { padding-bottom: 3rem; }
+      .studio-contact .about-contact-bar-inner { grid-template-columns: 1fr; }
+      .studio-contact .about-contact-cell,
+      .studio-contact .about-contact-cell:nth-child(odd) { border-right: none; border-bottom: 1px solid #E0DDD5; }
+      .studio-contact .about-contact-cell:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav id="nav">
+    <div class="nav-logo">Ange <em>Valenti</em></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="index.html#portfolio" class="nav-portfolio-link">Learning Design Portfolio →</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- ══ HERO ══ -->
+    <div class="hero studio-hero">
+      <div class="hero-inner">
+
+        <div class="hero-kicker">
+          <span class="hero-kicker-line"></span>
+          Ange Valenti
+          <span class="hero-kicker-line"></span>
+        </div>
+
+        <h1 class="hero-name">Teacher and designer<span style="color: #D49D00;">.</span><em>I use AI to build simple tools for local businesses.</em></h1>
+
+        <p class="studio-hero-sub">I look for the paper-and-phone jobs that eat up a small business's day, then build the simplest tool that helps.</p>
+
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#work">See the Work →</a>
+          <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══ WORK ══ -->
+    <div class="portfolio-section" id="work">
+      <div class="portfolio-header">
+        <h2 class="portfolio-title">Work</h2>
+      </div>
+      <div class="portfolio-list">
+        <a href="projects/new-columbus-pizza.html" class="portfolio-row">
+          <div class="p-row-circle" style="background:#A8432E;">01</div>
+          <div class="p-row-main">
+            <div class="p-row-title">New Columbus Pizza Co.</div>
+            <div class="p-row-desc">Turns voicemail orders into a written order board and a daily prep list for a family pizza shop in Carbon County, PA.</div>
+          </div>
+          <span class="p-row-tag" style="color:#A8432E; border-color:#A8432E;">AI Tool · In Testing</span>
+        </a>
+        <a href="projects/jenkins-township.html" class="portfolio-row">
+          <div class="p-row-circle" style="background:#2D6A5E;">02</div>
+          <div class="p-row-main">
+            <div class="p-row-title">Township Connect · Jenkins Township</div>
+            <div class="p-row-desc">A phone-friendly app to replace my township's paper trash and recycling system.</div>
+          </div>
+          <span class="p-row-tag" style="color:#2D6A5E; border-color:#2D6A5E;">Web App · Community Tool</span>
+        </a>
+      </div>
+      <p class="studio-more">I also design learning experiences. <a href="index.html#portfolio">See my instructional design portfolio →</a></p>
+    </div>
+
+    <!-- Scallop: white → blush -->
+    <svg width="100%" height="20" viewBox="0 0 800 20" preserveAspectRatio="none" style="display:block;" aria-hidden="true">
+      <rect width="800" height="20" fill="#FBE9E1"/>
+      <rect width="800" height="10" fill="#fff"/>
+      <defs>
+        <pattern id="studio-scallop-top" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="10" cy="10" r="10" fill="#FBE9E1"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="20" fill="url(#studio-scallop-top)"/>
+    </svg>
+
+    <!-- ══ ABOUT ══ -->
+    <div class="about-bio-section" id="about">
+      <div class="about-bio-inner">
+        <img class="about-photo-new" src="assets/images/headshot-2.jpg" alt="Ange Valenti" />
+        <div class="about-bio-text">
+          <span class="about-bio-kicker">About</span>
+          <div class="about-bio-body">
+            <p>I'm Ange Valenti, an art teacher and graphic designer in Northeastern Pennsylvania. I'm certified to teach K–12 Art, ESL, and Special Education, which means I've spent years explaining things simply and building for people who don't have time for anything complicated.</p>
+            <p>I use AI as a building partner. I make the calls on what to build and how it should work; AI helps me write the code and move faster. The result is small, practical tools for the businesses and towns around me.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scallop: blush → white -->
+    <svg width="100%" height="20" viewBox="0 0 800 20" preserveAspectRatio="none" style="display:block;" aria-hidden="true">
+      <rect width="800" height="20" fill="#FFFFFF"/>
+      <rect width="800" height="10" fill="#FBE9E1"/>
+      <defs>
+        <pattern id="studio-contact-scallop" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="10" cy="10" r="10" fill="#FFFFFF"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="20" fill="url(#studio-contact-scallop)"/>
+    </svg>
+
+    <!-- ══ CONTACT ══ -->
+    <div class="about-contact-bar studio-contact" id="contact">
+      <div class="about-contact-bar-inner">
+        <div class="about-contact-cell">
+          <div class="about-contact-cell-label">Email</div>
+          <a class="about-contact-cell-val" href="mailto:ange.valenti@gmail.com">ange.valenti@gmail.com</a>
+        </div>
+        <div class="about-contact-cell">
+          <div class="about-contact-cell-label">LinkedIn</div>
+          <a class="about-contact-cell-val" href="https://www.linkedin.com/in/angelavalenti/" target="_blank" rel="noopener noreferrer">angelavalenti →</a>
+        </div>
+        <div class="about-contact-cell">
+          <div class="about-contact-cell-label">Based In</div>
+          <div class="about-contact-cell-val">Northeastern Pennsylvania</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#work">Work</a>
+      <a href="index.html#portfolio">Learning Design Portfolio</a>
+    </div>
+    <p class="footer-copy">© 2026 <span class="footer-name">Ange <em>Valenti</em></span></p>
+  </footer>
+
+  <script>
+    // Nav scroll shadow
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 10);
+    });
+    // Close the mobile menu after picking a link
+    document.querySelectorAll('#navLinks a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
