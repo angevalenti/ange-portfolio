@@ -140,6 +140,7 @@ Portfolio/
 ## Session Log
 
 ### Session — December 1, 2026
+- Went live: pushed studio.html, the New Columbus Pizza and Township Connect case studies, the township screenshots and flyer, plus all of today's index.html and case study updates to GitHub Pages (commit 9bb36e9).
 - Renamed "Jenkins Township Resident Services" to "Township Connect" site-wide ("Township Connect · Jenkins Township" on the studio.html and index.html project rows and in the case study's meta descriptions). studio.html now says "Ange Valenti" in the nav logo, About text, meta/share descriptions, author tag and headshot alt.
 - Studio name decided: replaced all 8 `[Studio Name]` placeholders with "Ange Valenti" (studio.html title/share titles/hero kicker; "Back to Ange Valenti" links on both studio case studies) and removed the placeholder comments.
 - Jenkins Township: copy rewritten to match the app (title now "Township Connect"; new Problem, What I Built, Built From the Source and Where It Stands text; gallery labels Street lookup / Home / Calendar / Guide). Added the neighbor flyer (`assets/images/township/township-flyer.png`, no phone number) under "Where It Stands", linked to the full-size file.
